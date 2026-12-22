@@ -1,0 +1,43 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{url}
+
+\newcommand{\todo}[1]{\textbf{[TODO: #1]}}
+
+\begin{document}
+
+\title{MediGuide: A Modular Symptom-Based Disease Screening and Personalized Diet Recommendation System\\
+\large Initial Progress Update}
+\author{\IEEEauthorblockN{\todo{team member names}}
+\IEEEauthorblockA{\todo{department and institute}}}
+\maketitle
+
+\begin{abstract}
+We are developing a screening and guidance aid for cardiovascular concerns. It combines rule-based triage, a separately reported machine learning estimate and traceable dietary guidance. It is not a diagnostic tool. This update describes the planned design; no results are reported yet.
+\end{abstract}
+
+\section{Introduction}
+\todo{motivation, with checked citations}
+
+\section{Related Work}
+\todo{literature table, after each paper has been read}
+
+\section{Proposed System}
+Emergency red-flag rules are applied first and override all other components. A rule-based concern score then selects a care recommendation. A machine learning estimate is shown separately and never changes that recommendation. For users with a reported heart disease diagnosis, a diet module maps nutrient limits to foods.
+
+\section{Data}
+Candidate sources are NHANES, UCI Heart Disease and IFCT 2017. \todo{access terms, variables, limitations}
+
+\section{Planned Experiments}
+\begin{enumerate}
+\item Performance across input tiers: self-report, home measurements and laboratory values.
+\item Effect of missing or uncertain answers on the model and on the safety rules.
+\item Diet constraint violations and traceability coverage.
+\end{enumerate}
+
+\section{Results}
+\todo{none yet}
+
+\section{Limitations and Ethics}
+Survey data is cross-sectional and not representative of all Indian users. Tests written from the rules show consistency, not clinical accuracy. Ethics approval and consent are required before collecting data from people.
+
+\end{document}

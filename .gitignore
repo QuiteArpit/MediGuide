@@ -8,7 +8,9 @@ env/
 data/raw/*/
 !data/raw/.gitkeep
 data/processed/*/
-!data/processed/.gitkeep.venv/
+!data/processed/
+.gitkeep
+.venv/
 *.pkl
 *.joblib
 *.aux

@@ -1,0 +1,57 @@
+{
+  "review_status": "Sourced from NHS (UK) public pages. Not clinically reviewed. Wording adapted into yes/no questions.",
+  "sources": {
+    "NHS-CP": {"url": "https://www.nhs.uk/conditions/chest-pain/", "last_reviewed": "2023-08-08"},
+    "NHS-HA": {"url": "https://www.nhs.uk/conditions/heart-attack/", "last_reviewed": "2026-03-31"},
+    "NHS-ST": {"url": "https://www.nhs.uk/conditions/stroke/symptoms/", "last_reviewed": "2024-09-12"},
+    "NHS-SB": {"url": "https://www.nhs.uk/conditions/shortness-of-breath/", "last_reviewed": "2024-01-30"},
+    "NHS-FT": {"url": "https://www.nhs.uk/conditions/fainting/", "last_reviewed": "2026-08-17"},
+    "NHS-PL": {"url": "https://www.nhs.uk/conditions/heart-palpitations/", "last_reviewed": "2026-03-17"}
+  },
+  "questions": {
+    "chest_pain": "Do you have pain or discomfort in your chest?",
+    "chest_pain_sudden_persistent": "Did the chest pain or discomfort start suddenly and is it not going away?",
+    "chest_pain_spreading": "Does the pain spread to your arm, neck, jaw, stomach or back?",
+    "chest_tight_or_heavy": "Does your chest feel tight, heavy or squeezed?",
+    "sweating": "Do you feel sweaty?",
+    "nausea": "Do you feel sick or are you being sick?",
+    "lightheaded": "Do you feel light-headed or faint?",
+    "short_of_breath": "Are you short of breath?",
+    "breathing_severe": "Are you gasping, choking or unable to get words out?",
+    "breathless_suddenly_worse": "Are you suddenly more short of breath than usual?",
+    "lips_skin_blue_grey": "Are your lips or skin very pale, blue or grey? (Check the palms on darker skin.)",
+    "sudden_confusion": "Is there sudden confusion?",
+    "face_drooping": "In the last 24 hours, has one side of the face drooped, even if it has now stopped?",
+    "arm_weakness": "In the last 24 hours, has there been arm weakness or numbness, even if it has now stopped?",
+    "speech_difficulty": "In the last 24 hours, has speech been slurred or difficult, even if it has now stopped?",
+    "fainted": "Have you fainted or passed out recently?",
+    "not_recovered_after_faint": "After fainting, is the person still not fully recovered, not responding normally, or having trouble speaking or moving?",
+    "faint_during_exercise_or_lying": "Did the fainting happen during exercise or while lying down?",
+    "faint_injury_or_seizure": "Was there a serious injury, shaking or a fit with the fainting?",
+    "palpitations_now": "Is your heart racing, fluttering or beating irregularly right now?",
+    "palpitations_persisting": "Is that feeling not going away?",
+    "palpitations_stopped": "Have you had a racing or irregular heartbeat that has now stopped, with chest pain, breathlessness or fainting?",
+    "coughing_blood": "Are you coughing up blood?",
+    "one_leg_swelling": "Is there pain or swelling in one leg?"
+  },
+  "rules": [
+    {"id": "RF-01", "level": "emergency_care_now", "all": ["chest_pain_sudden_persistent"], "sources": ["NHS-CP"], "reason": "Sudden chest pain that does not go away"},
+    {"id": "RF-02", "level": "emergency_care_now", "all": ["chest_pain_spreading"], "sources": ["NHS-CP", "NHS-HA"], "reason": "Chest pain spreading to other parts of the body"},
+    {"id": "RF-03", "level": "emergency_care_now", "all": ["chest_pain"], "any": ["sweating", "nausea", "lightheaded", "short_of_breath"], "sources": ["NHS-CP"], "reason": "Chest pain with sweating, sickness, light-headedness or breathlessness"},
+    {"id": "RF-04", "level": "emergency_care_now", "all": ["chest_tight_or_heavy"], "sources": ["NHS-HA", "NHS-SB"], "reason": "Tight, heavy or squeezing chest"},
+    {"id": "RF-05", "level": "emergency_care_now", "all": ["breathing_severe"], "sources": ["NHS-HA", "NHS-SB"], "reason": "Severe difficulty breathing"},
+    {"id": "RF-06", "level": "emergency_care_now", "all": ["lips_skin_blue_grey"], "sources": ["NHS-HA", "NHS-SB"], "reason": "Very pale, blue or grey lips or skin"},
+    {"id": "RF-07", "level": "emergency_care_now", "all": ["not_recovered_after_faint"], "sources": ["NHS-FT", "NHS-HA"], "reason": "Not fully recovered after passing out"},
+    {"id": "RF-08", "level": "emergency_care_now", "all": ["fainted"], "any": ["chest_pain", "palpitations_now", "faint_during_exercise_or_lying", "faint_injury_or_seizure"], "sources": ["NHS-FT"], "reason": "Fainting with warning features"},
+    {"id": "RF-09", "level": "emergency_care_now", "any": ["face_drooping", "arm_weakness", "speech_difficulty"], "sources": ["NHS-ST"], "reason": "Possible stroke signs"},
+    {"id": "RF-10", "level": "emergency_care_now", "all": ["sudden_confusion"], "sources": ["NHS-SB"], "reason": "Sudden confusion"},
+    {"id": "RF-11", "level": "emergency_care_now", "all": ["palpitations_now"], "any": ["palpitations_persisting", "chest_pain", "short_of_breath", "lightheaded", "fainted"], "sources": ["NHS-PL"], "reason": "Irregular or racing heartbeat that persists or has other symptoms"},
+
+    {"id": "UC-01", "level": "urgent_consultation", "all": ["chest_pain"], "sources": ["NHS-CP"], "reason": "Chest pain", "adaptation": "NHS advises seeing a GP for pain that comes and goes; raised to urgent here."},
+    {"id": "UC-02", "level": "urgent_consultation", "all": ["breathless_suddenly_worse"], "sources": ["NHS-HA", "NHS-SB"], "reason": "Suddenly more breathless than usual"},
+    {"id": "UC-03", "level": "urgent_consultation", "all": ["coughing_blood"], "sources": ["NHS-SB"], "reason": "Coughing up blood"},
+    {"id": "UC-04", "level": "urgent_consultation", "all": ["one_leg_swelling"], "sources": ["NHS-SB"], "reason": "Pain or swelling in one leg"},
+    {"id": "UC-05", "level": "urgent_consultation", "all": ["palpitations_stopped"], "sources": ["NHS-PL"], "reason": "Recent irregular heartbeat with other symptoms"},
+    {"id": "UC-06", "level": "urgent_consultation", "all": ["fainted"], "sources": ["NHS-FT"], "reason": "Recent fainting", "adaptation": "NHS advises seeing a GP; raised to urgent here."}
+  ]
+}

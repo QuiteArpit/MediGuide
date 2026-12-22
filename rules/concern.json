@@ -1,0 +1,38 @@
+{
+  "review_status": "Signs and risk factors are sourced. Mapping them to routine_checkup is the team's choice and is UNVERIFIED. Not clinically reviewed.",
+  "sources": {
+    "NHS-SB": {"url": "https://www.nhs.uk/conditions/shortness-of-breath/", "last_reviewed": "2024-01-30"},
+    "NHS-PL": {"url": "https://www.nhs.uk/conditions/heart-palpitations/", "last_reviewed": "2026-03-17"},
+    "NHS-HC": {"url": "https://www.nhs.uk/conditions/nhs-health-check/", "last_reviewed": "2023-08-14"},
+    "WHO-CVD": {"url": "https://www.who.int/news-room/fact-sheets/detail/cardiovascular-diseases-(cvds)", "last_reviewed": "2025-07-31"}
+  },
+  "check_age": {"id": "CR-AGE", "min": 40, "max": 74, "sources": ["NHS-HC"], "reason": "Age at which a routine heart health check is offered (UK)"},
+  "questions": {
+    "breathless_activity_or_lying": "Does your breathlessness get worse with normal activity or when you lie down?",
+    "swollen_ankles_breathless": "Do you feel short of breath and have swollen ankles?",
+    "palpitations_recurring": "Do you get a racing or irregular heartbeat that keeps coming back or lasts more than a few minutes?",
+    "known_heart_disease": "Has a doctor told you that you have heart disease?",
+    "high_blood_pressure": "Have you been told you have high blood pressure?",
+    "high_blood_sugar": "Have you been told you have diabetes or high blood sugar?",
+    "high_cholesterol": "Have you been told you have high cholesterol or blood fats?",
+    "overweight": "Have you been told you are overweight or obese?",
+    "tobacco": "Do you smoke or use tobacco?",
+    "harmful_alcohol": "Do you regularly drink large amounts of alcohol?",
+    "inactive": "Are you physically inactive on most days?",
+    "unhealthy_diet": "Is your diet often high in salt, sugar or fatty food, or low in fruit and vegetables?"
+  },
+  "rules": [
+    {"id": "CR-01", "question": "breathless_activity_or_lying", "sources": ["NHS-SB"], "reason": "Breathlessness that worsens with activity or lying down"},
+    {"id": "CR-02", "question": "swollen_ankles_breathless", "sources": ["NHS-SB"], "reason": "Breathlessness with swollen ankles"},
+    {"id": "CR-03", "question": "palpitations_recurring", "sources": ["NHS-PL"], "reason": "Recurring irregular heartbeat"},
+    {"id": "CR-04", "question": "known_heart_disease", "sources": ["NHS-HC"], "reason": "Reported heart disease needs regular check-ups"},
+    {"id": "CR-05", "question": "high_blood_pressure", "sources": ["WHO-CVD"], "reason": "Risk factor: raised blood pressure"},
+    {"id": "CR-06", "question": "high_blood_sugar", "sources": ["WHO-CVD"], "reason": "Risk factor: raised blood glucose"},
+    {"id": "CR-07", "question": "high_cholesterol", "sources": ["WHO-CVD"], "reason": "Risk factor: raised blood lipids"},
+    {"id": "CR-08", "question": "overweight", "sources": ["WHO-CVD"], "reason": "Risk factor: overweight or obesity"},
+    {"id": "CR-09", "question": "tobacco", "sources": ["WHO-CVD"], "reason": "Risk factor: tobacco use"},
+    {"id": "CR-10", "question": "harmful_alcohol", "sources": ["WHO-CVD"], "reason": "Risk factor: harmful use of alcohol"},
+    {"id": "CR-11", "question": "inactive", "sources": ["WHO-CVD"], "reason": "Risk factor: physical inactivity"},
+    {"id": "CR-12", "question": "unhealthy_diet", "sources": ["WHO-CVD"], "reason": "Risk factor: unhealthy diet"}
+  ]
+}
