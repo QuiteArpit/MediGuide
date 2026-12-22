@@ -8,4 +8,13 @@ env/
 data/raw/*/
 !data/raw/.gitkeep
 data/processed/*/
-!data/processed/.gitkeep
+!data/processed/.gitkeep.venv/
+*.pkl
+*.joblib
+*.aux
+*.log
+*.out
+data/raw/*
+!data/raw/.gitkeep
+!data/raw/CHECKSUMS.txt
+.claude/settings.local.json
